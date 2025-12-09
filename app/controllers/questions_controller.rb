@@ -1,31 +1,74 @@
 class QuestionsController < ApplicationController
-  before_action :authenticate_user!
+  # 1. Permite que visitantes acessem a página e tentem criar perguntas
+  skip_before_action :authenticate_user!, only: [:index, :create]
 
   def index
-    @questions = policy_scope(Question)
+    if user_signed_in?
+      @questions = policy_scope(Question).order(created_at: :desc)
+    else
+      # AVISO AO PUNDIT: "Não precisa verificar escopo aqui, é um visitante."
+      skip_policy_scope
+      @questions = []
+    end
     @question = Question.new
   end
 
   def create
-    @questions = policy_scope(Question) # needed in case of validation error
+    # 2. BLOQUEIO DE VISITANTE (Guard Clause)
+    if !user_signed_in? && cookies[:latinha_guest_used].present?
+      flash.now[:alert] = "Limite gratuito atingido!"
+
+      # Pular a autorização aqui também antes de retornar
+      skip_authorization
+
+      render turbo_stream: turbo_stream.replace(
+        "question_form",
+        partial: "questions/guest_limit_reached"
+      )
+      return
+    end
+
     @question = Question.new(question_params)
-    authorize @question
-    @question.user = current_user
+    @question.user = current_user # Será nil se for visitante
+
+    # 3. Autorização Condicional
+    if user_signed_in?
+      authorize @question
+    else
+      # AVISO AO PUNDIT: "Não precisa verificar autorização, visitante tem permissão de 1 pergunta."
+      skip_authorization
+    end
+
     if @question.save
+      # Marca o cookie se for visitante
+      cookies.permanent[:latinha_guest_used] = true unless user_signed_in?
+
+      # Dispara a IA
+      ChatbotJob.perform_later(@question)
+
       respond_to do |format|
         format.turbo_stream do
-          render turbo_stream: turbo_stream.append(:questions, partial: "questions/question",
-            locals: { question: @question })
+          render turbo_stream: [
+            turbo_stream.prepend("questions", partial: "questions/question", locals: { question: @question }),
+            turbo_stream.replace("question_form", partial: "questions/form", locals: { question: Question.new })
+          ]
         end
         format.html { redirect_to questions_path }
       end
     else
-     render :index, status: :unprocessable_entity
+      # Em caso de erro, repopular a lista (e lidar com o Pundit de novo)
+      if user_signed_in?
+        @questions = policy_scope(Question).order(created_at: :desc)
+      else
+        skip_policy_scope
+        @questions = []
+      end
+      render :index, status: :unprocessable_entity
     end
   end
 
   def show
-    @question = Question.find(question_params[:id])
+    @question = Question.find(params[:id])
     authorize @question
   end
 
