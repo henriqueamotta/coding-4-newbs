@@ -27,6 +27,12 @@
 
         <%= render "shared/footer" %>
 
+        <%# --- Widget do Chatbot --- %>
+        <%# Só exibe o widget se o usuário NÃO estiver na página dedicada do chatbot %>
+      <% unless controller_name == "questions" && action_name == "index" %>
+        <%= render "shared/chat_widget" %>
+      <% end %>
+
     <%# </div> %>
   </body>
 </html>

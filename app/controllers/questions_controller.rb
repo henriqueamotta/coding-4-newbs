@@ -11,6 +11,18 @@ class QuestionsController < ApplicationController
       @questions = []
     end
     @question = Question.new
+
+    # Renderização Condicional para Turbo Frame do Chat
+    respond_to do |format|
+      format.html do
+        # Se for Turbo Frame, não renderiza o layout (application.html.erb)
+        if turbo_frame_request?
+          render layout: false
+        else
+          render :index
+        end
+      end
+    end
   end
 
   def create

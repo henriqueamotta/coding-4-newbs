@@ -1,6 +1,30 @@
-<div id="<%= dom_id(question) %>" class="question">
+<div id="<%= dom_id(question) %>"
+     class="question mb-3"
+     data-controller="syntax-highlight">
+
   <%= turbo_stream_from dom_id(question) %>
 
-  <p class="user-question"><%= question.user_question %></p>
-  <p class="ai-answer"><%= question.ai_answer || "..." %></p>
+  <%# Pergunta do Usuário %>
+  <div class="d-flex justify-content-end mb-1">
+    <div class="bg-primary text-white p-3 rounded-3" style="max-width: 80%;">
+      <strong>Você:</strong><br>
+      <%= question.user_question %>
+    </div>
+  </div>
+
+  <%# Resposta da IA %>
+  <div class="d-flex justify-content-start">
+    <div class="bg-dark text-light p-3 rounded-3 border border-secondary" style="max-width: 90%;">
+      <div class="mb-2">
+        <i class="fas fa-robot text-info"></i> <strong>Latinha:</strong>
+      </div>
+
+      <%# MARKDOWN %>
+      <%# Mudança de <p> para <div> para aceitar blocos de código %>
+      <div class="markdown-body">
+        <%= render_markdown(question.ai_answer || "Digitando...") %>
+      </div>
+    </div>
+  </div>
+
 </div>

@@ -5,8 +5,10 @@ export default class extends Controller {
   connect() {
     console.log("🎨 Syntax Highlight Controller conectado!");
 
-    // 1. Aplica o highlight em todos os blocos <pre><code>
-    hljs.highlightAll();
+    // 1. Aplica a sintaxe destacada
+    this.element.querySelectorAll('pre code').forEach((block) => {
+      hljs.highlightElement(block);
+    });
 
     // 2. Adiciona o botão de copiar
     this.addCopyButtons();
@@ -14,7 +16,7 @@ export default class extends Controller {
 
   addCopyButtons() {
     // Seleciona todos os blocos de código
-    document.querySelectorAll('pre').forEach((preBlock) => {
+    this.element.querySelectorAll('pre').forEach((preBlock) => {
       // Se já tiver botão, não adiciona de novo (evita duplicação no Turbo)
       if (preBlock.querySelector('.copy-btn')) return;
 
