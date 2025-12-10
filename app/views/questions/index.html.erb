@@ -1,10 +1,40 @@
-<div class="container chatbot" data-controller="chat-ai">
-  <div class="chat-header">
-    <%= image_tag "logoia.png", alt: "Logo Latinha", class: "chat-logo" %>
-    <h1>Latinha Responde</h1>
+<%# WRAPPER DA PÁGINA INTEIRA %>
+<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 85vh;">
+
+  <%# Cabeçalho %>
+  <div class="text-center mb-3">
+    <% if Rails.application.assets.find_asset("logoia.png") || Rails.application.assets.find_asset("logoia.jpg") %>
+      <%= image_tag "logoia.png", alt: "Logo Latinha", class: "chat-logo", style: "max-width: 100px;" %>
+    <% else %>
+      <i class="fas fa-robot fa-3x text-neon"></i>
+    <% end %>
+    <h1 class="mt-2 text-neon">Latinha Responde</h1>
   </div>
-  <div id="questions" data-chat-ai-target="questions">
-    <%= render @questions %>
-  </div>
-  <%= render "form", question: @question %>
+
+  <%# Turbo Frame do Chat %>
+  <%= turbo_frame_tag "latinha_chat", class: "d-flex flex-column w-100 flex-grow-1 shadow-lg rounded overflow-hidden", style: "max-width: 700px;" do %>
+
+    <%# Área das Mensagens %>
+    <div id="questions"
+         class="flex-grow-1 overflow-auto p-3 bg-dark text-white"
+         data-chat-ai-target="questions">
+
+      <% if @questions.any? %>
+        <%= render @questions %>
+      <% else %>
+        <div class="text-center text-white-50 mt-5 pt-4">
+          <i class="fas fa-comments fa-3x mb-3 opacity-50"></i>
+          <p class="fs-5">Ainda não há mensagens.</p>
+          <p class="small">Faça a primeira pergunta abaixo!</p>
+        </div>
+      <% end %>
+    </div>
+
+    <%# Área do Formulário %>
+    <div class="mt-auto p-0 border-top border-secondary bg-dark">
+      <%= render "questions/form", question: @question %>
+    </div>
+
+  <% end %>
+
 </div>
