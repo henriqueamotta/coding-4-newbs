@@ -1,0 +1,61 @@
+// Títulos Neon (Home/Login)
+.text-neon {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(137, 87, 229, 0.7);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+// Cards Interativos (Artigos)
+.card {
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0, 0.4);
+    border-color: $primary; // Borda brilha ao passar o mouse
+  }
+}
+
+// Navbar Sólida
+.navbar {
+  background-color: #161b22 !important;
+  border-bottom: 1px solid $card-border-color;
+
+  .nav-link {
+    color: $body-color !important;
+    font-weight: 600;
+
+    &:hover {
+      color: #fff !important;
+      text-shadow: 0 0 8px rgba(255,255,255,0.5);
+    }
+  }
+
+  .nav-link.active {
+    color: $primary !important;
+  }
+}
+
+// Botões com Gradiente
+.btn-primary {
+  background: linear-gradient(45deg, #8957e5, #bc8cff);
+  border: none;
+  font-weight: 700;
+
+  &:hover {
+    background: linear-gradient(45deg, #7443c9, #a87bf0);
+    box-shadow: 0 0 15px rgba(137, 87, 229, 0.4);
+  }
+}
+
+// Ajustes do Chatbot
+.chat-window {
+  background-color: $card-bg !important;
+  border-color: $card-border-color !important;
+}
+
+::placeholder {
+  color: #6e7681 !important;
+  opacity: 1;
+}

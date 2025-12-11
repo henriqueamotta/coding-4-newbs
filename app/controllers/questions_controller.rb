@@ -2,7 +2,12 @@ class QuestionsController < ApplicationController
   # 1. Permite que visitantes acessem a página e tentem criar perguntas
   skip_before_action :authenticate_user!, only: [:index, :create]
 
+  # Diz ao Pundit: "Relaxa, eu sei o que estou fazendo no index, não precisa auditar o escopo."
+  skip_after_action :verify_policy_scoped, only: :index
+
   def index
+    skip_policy_scope
+    
     if user_signed_in?
       @questions = policy_scope(Question).order(created_at: :desc)
     else
@@ -12,7 +17,7 @@ class QuestionsController < ApplicationController
     end
     @question = Question.new
 
-    # Renderização Condicional para Turbo Frame do Chat
+    # Renderização Condicional para Turbo Frame do Chat (Widget)
     respond_to do |format|
       format.html do
         # Se for Turbo Frame, não renderiza o layout (application.html.erb)

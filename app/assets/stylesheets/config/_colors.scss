@@ -1,21 +1,31 @@
-// Define variables for your color scheme
+// --- 1. NOVA IDENTIDADE (Dark Modern) ---
+$dark-bg:     #0d1117; // Fundo principal
+$dark-card:   #161b22; // Fundo de cards
+$purple-neon: #8957e5; // Cor primária
+$green-code:  #238636; // Cor de sucesso
+$off-white:   #c9d1d9; // Texto principal
+$blue-link:   #58a6ff; // Links
 
-// For example:
-// $primary: #DFF2EB;
-// $secondary: #4A628A;
-// $tertiary: #7AB2D3;
-// $highlight: #B9E5E8;
+// --- 2. MAPA DE COMPATIBILIDADE ---
+$hot-pink:           $purple-neon; // Transforma rosa em roxo neon
+$blue-dark:          $dark-bg;     // Transforma azul marinho em preto
+$sky-blue:           $blue-link;   // Transforma azul céu em azul link
+$light-blue:         #1f6feb;      // Azul médio
+$gainsboro:          #30363d;      // Bordas (era cinza claro, agora escuro)
+$blue-highlight-two: $purple-neon; // Destaques viram neon
 
-$gainsboro: #E0E0E0;
-$blue: #193549;
-$blue-highlight: #1F4662;
-$blue-highlight-two: #234E6D;
-$blue-dark:  #122738;
-$light-blue: #CAD8E5;
-$sky_blue: #8AE4E1;
-$yellow: #ffc600;
-$hot-pink: #ff0088;
-$blush-pink: #ff628c;
-$orange: #ff6600;
-$green: #36c90f;
-$lilac: #c67dcf;
+// Outras cores comuns de templates para prevenir erros futuros:
+$yellow:      #e3b341;
+$orange:      #f0883e;
+$gray:        #8b949e;
+$light-gray:  $off-white;
+$white:       #ffffff;
+$blue:        $blue-link;
+
+// --- 3. VARIÁVEIS BOOTSTRAP ---
+$primary:     $purple-neon;
+$secondary:   $gray;
+$success:     $green-code;
+$info:        $blue-link;
+$body-bg:     $dark-bg;
+$body-color:  $off-white;
