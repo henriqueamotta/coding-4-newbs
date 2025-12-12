@@ -3,11 +3,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: $blue-dark;
-  color: $light-blue;
-  //height: 80vh;
+  background-color: $dark-bg; // Era $blue-dark
+  color: $off-white;          // Era $light-blue
+  min-height: 85vh;           // Garante altura mínima
 
   .logo-container {
+    text-align: center;
+
     .logo {
       width: 350px;
       height: auto;
@@ -15,84 +17,112 @@
     }
   }
 
+  // Títulos coloridos (Coding 4 Newbs)
   .text-lime {
-    color: $blue-highlight-two;
-    -webkit-text-stroke: 1px $green;
-
+    color: $purple-neon; // Era $blue-highlight-two
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(137, 87, 229, 0.5);
   }
 
+  // Barra de Busca Neon
   .search-bar {
     width: 100%;
     max-width: 600px;
     z-index: 999;
+    margin-top: 30px;
 
     input {
-    border: 2px solid $blue-dark;
-    background-color: $gainsboro;
-    color: $blue-dark;
-    box-shadow: 0 4px 15px $yellow;
-    border-radius: 20px;
-    padding: 10px;
+      border: 2px solid $gray; // Borda sutil
+      background-color: $dark-card; // Fundo escuro (Era $gainsboro)
+      color: $white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5); // Sombra suave
+      border-radius: 20px;
+      padding: 15px 20px;
+      transition: all 0.3s ease;
 
+      &::placeholder {
+        color: $gray;
+        opacity: 0.7;
+      }
 
-    &::placeholder {
-      color: $blue-dark;
-      opacity: 0.7;
+      &:focus {
+        outline: none;
+        border-color: $purple-neon; // Brilha roxo ao clicar
+        box-shadow: 0 0 15px rgba(137, 87, 229, 0.4); // Glow neon
+      }
     }
-
-    &:focus {
-      outline: none;
-    }
-  }
   }
 }
 
+// Wrapper do Logo + Balão
 .logo-container {
   .logo-wrapper {
     position: relative;
+    display: inline-block; // Importante para o balão centralizar no logo
 
     .logo {
       width: 500px;
       height: auto;
-      margin-bottom: -180px;
+      margin-bottom: -180px; // Mantém o layout compacto
       transition: transform 0.3s ease;
+      cursor: pointer;
     }
 
-    .logo:hover {
-      transform: scale(1.05); /* Faz o logo "crescer" levemente no hover */
+    // Efeito de crescer o logo
+    &:hover .logo {
+      transform: scale(1.05);
     }
 
+    // O BALÃO DE FALA (Speech Bubble)
     .speech-bubble {
       position: absolute;
-      top: -15%;
+      top: 80px;
+
       left: 50%;
       transform: translateX(-50%);
-      background-color: $gainsboro;
-      color: $blue-dark;
-      padding: 10px 15px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+      // Visual Dark Mode
+      background-color: $dark-card; // Era $gainsboro
+      color: $white;                // Texto Branco
+      border: 1px solid $purple-neon;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(137, 87, 229, 0.3); // Glow Roxo
+
+      // Comportamento de aparecer
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); // Efeito "pulo" suave
+      width: max-content;
+      max-width: 280px;
+      z-index: 100;
 
+      // Texto interno
+      p, span, div {
+        color: $white;
+        margin: 0;
+      }
+
+      // A Setinha do Balão (Triângulo)
       &::after {
         content: '';
         position: absolute;
-        bottom: -10px;
+        bottom: -10px; // Joga a ponta para fora
         left: 50%;
         transform: translateX(-50%);
         width: 0;
         height: 0;
         border-style: solid;
         border-width: 10px 10px 0 10px;
-        border-color: $gainsboro transparent transparent transparent;
+        border-color: $dark-card transparent transparent transparent;
       }
     }
 
+    // Trigger do Hover
     &:hover .speech-bubble {
       opacity: 1;
       visibility: visible;
+      // Pequeno movimento para cima ao aparecer
       transform: translateX(-50%) translateY(-10px);
     }
   }
