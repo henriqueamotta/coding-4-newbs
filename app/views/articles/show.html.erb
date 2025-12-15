@@ -1,7 +1,7 @@
 <%# Wrapper principal para controlar a largura total %>
 <div class="article-show-container" id="top">
 
-  <%# === 1. HERO HEADER (Título + Latinha Lado a Lado) === %>
+  <%# === HERO HEADER (Título + Latinha Lado a Lado) === %>
   <header class="article-hero">
     <div class="hero-content">
       <% if @article.term %>
@@ -23,14 +23,14 @@
     </div>
   </header>
 
-  <%# === 2. IMAGEM DE CAPA WIDE === %>
+  <%# === IMAGEM DE CAPA WIDE === %>
   <% if @article.photo.attached? %>
     <div class="featured-image-container">
       <%= cl_image_tag @article.photo.key, crop: :fill, class: "featured-image" %>
     </div>
   <% end %>
 
-  <%# === 3. CARD DE CONTEÚDO (PAPEL) === %>
+  <%# === CARD DE CONTEÚDO (PAPEL) === %>
   <main class="article-content-card">
     <div class="content markdown-body">
       <%# O helper markdown renderiza o texto aqui %>
@@ -38,7 +38,27 @@
     </div>
   </main>
 
-  <%# === 4. RODAPÉ DE AÇÕES === %>
+  <%# --- LINKS DO FÓRUM (Lógica Dinâmica) --- %>
+  <div class="forum-links">
+    <h4><i class="fas fa-comments"></i> Discussões da Comunidade</h4>
+
+    <% if @article.forums.any? %>
+      <div class="forums-grid-list">
+        <% @article.forums.each do |forum| %>
+          <%= link_to forum_path(forum), class: "forum-link-item" do %>
+            <i class="fas fa-hashtag"></i>
+            <%= forum.title %>
+            <%# Mostra contagem de mensagens %>
+            <span class="msg-count"><%= forum.messages.count %> <i class="far fa-comment-alt"></i></span>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="no-forums-msg">Ainda não há discussões sobre este artigo.</p>
+    <% end %>
+  </div>
+
+  <%# === RODAPÉ DE AÇÕES === %>
   <footer class="article-footer-actions">
     <div class="actions-left">
        <%# Link para criar novo tópico no fórum sobre este artigo %>

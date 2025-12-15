@@ -1,19 +1,29 @@
 <div class="new-forum-page">
   <h1>Criar Fórum para: <span class="article-name"><%= @article.name %></span></h1>
+
   <div class="form-container">
     <%= form_with(model: [@article, @forum], local: true) do |form| %>
+
       <div>
-        <%= form.label :Título %>
-        <%= form.text_field :title %>
+        <%= form.label :title, "Título do Tópico" %>
+        <%= form.text_field :title, placeholder: "Ex: Dúvida sobre a instalação da Gem..." %>
       </div>
+
       <div>
-        <%= form.label :Conteúdo %>
-        <%= form.text_area :content %>
+        <%= form.label :content, "Descrição Detalhada" %>
+        <%= form.text_area :content, placeholder: "Explique sua dúvida ou ponto de discussão..." %>
       </div>
+
       <div class="form-submit">
         <%= form.submit "Criar Fórum" %>
       </div>
+
+    <% end %>
+  </div>
+
+  <div class="back-link">
+    <%= link_to article_path(@article) do %>
+      <i class="fas fa-arrow-left"></i> Voltar para o Artigo
     <% end %>
   </div>
 </div>
-

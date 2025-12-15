@@ -1,21 +1,41 @@
+<div class="forums-index-page">
+  <h1>Todos os <span>Fóruns</span></h1>
 
-<div class="container">
-    <h1>Todos os Fóruns</h1>
+  <% if @forums.any? %>
+    <div class="forums-grid">
+      <% @forums.each do |forum| %>
+        <div class="forum-card">
 
-  <div class="tubo">
-    <% if @forums.any? %>
-      <ul class="count">
-        <% @forums.each do |forum| %>
-          <li class="card">
-            <strong><%= link_to forum.title, forum_path(forum), class: "link-list" %></strong>
-            <p><%= forum.content.truncate(100) %></p>
-            <p>Autor: <%= forum.user.email.match(/([^@]+)@/)[1] %></p>
-            <p>Artigo relacionado: <strong> <%= link_to forum.article.name, article_path(forum.article), class: "link-list" %></strong></p>
-          </li>
-        <% end %>
-      </ul>
-    <% else %>
+          <%# Título é o link principal %>
+          <%= link_to forum_path(forum), class: "card-link-wrapper" do %>
+            <h2><%= forum.title %></h2>
+          <% end %>
+
+          <p><%= truncate(forum.content, length: 100) %></p>
+
+          <div class="card-footer">
+            <span class="author">
+              <i class="fas fa-user-astronaut"></i>
+              <%= forum.user.email.match(/([^@]+)@/)[1] %>
+            </span>
+
+            <% if forum.article %>
+              <span class="related-article">
+                <%= link_to article_path(forum.article), class: "article-link" do %>
+                  <i class="fas fa-book-open"></i> <%= forum.article.name %>
+                <% end %>
+              </span>
+            <% end %>
+          </div>
+
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <i class="fas fa-wind"></i>
       <p>Nenhum fórum foi criado ainda.</p>
-    <% end %>
-  </div>
+      <p>Vá até um artigo e seja o primeiro a iniciar uma discussão!</p>
+    </div>
+  <% end %>
 </div>
