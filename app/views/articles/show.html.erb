@@ -1,54 +1,63 @@
-<div class="article-show container">
-  <!-- Autor do artigo -->
-  <div class="author-section">
-    <div class="avatar">
-      <i class="fas fa-user-circle"></i>
+<%# Wrapper principal para controlar a largura total %>
+<div class="article-show-container" id="top">
+
+  <%# === 1. HERO HEADER (Título + Latinha Lado a Lado) === %>
+  <header class="article-hero">
+    <div class="hero-content">
+      <% if @article.term %>
+        <span class="term-badge"><%= @article.term.name %></span>
+      <% end %>
+      <h1><%= @article.name %></h1>
     </div>
-    <div class="author-info">
-      <h6>Artigo escrito por:</h6>
-      <p>Latinha</p>
+
+    <%# O Latinha em destaque lateral %>
+    <div class="hero-author">
+        <div class="author-avatar-large">
+          <%# Ícone do robô grande %>
+          <i class="fas fa-robot"></i>
+        </div>
+        <div class="author-details">
+          <p>Escrito por</p>
+          <h3>Latinha</h3>
+        </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Título do artigo -->
-  <div class="header">
-    <h1><%= @article.name %></h1>
-  </div>
+  <%# === 2. IMAGEM DE CAPA WIDE === %>
+  <% if @article.photo.attached? %>
+    <div class="featured-image-container">
+      <%= cl_image_tag @article.photo.key, crop: :fill, class: "featured-image" %>
+    </div>
+  <% end %>
 
-  <!-- Imagem em destaque -->
-  <div class="image">
-    <%= cl_image_tag @article.photo.key, alt: "Image of the article" if @article.photo.attached? %>
-  </div>
+  <%# === 3. CARD DE CONTEÚDO (PAPEL) === %>
+  <main class="article-content-card">
+    <div class="content markdown-body">
+      <%# O helper markdown renderiza o texto aqui %>
+      <%= markdown(@article.content) %>
+    </div>
+  </main>
 
-  <!-- Conteúdo completo do artigo -->
-  <div class="content">
-    <%= render_markdown(@article.content) %>
-  </div>
+  <%# === 4. RODAPÉ DE AÇÕES === %>
+  <footer class="article-footer-actions">
+    <div class="actions-left">
+       <%# Link para criar novo tópico no fórum sobre este artigo %>
+       <%= link_to new_article_forum_path(@article), class: "btn-neon-primary" do %>
+         <i class="fas fa-comments"></i> Discutir no Fórum
+       <% end %>
+    </div>
+    <div class="actions-right">
+      <%= link_to articles_path, class: "btn-neon-outline" do %>
+        <i class="fas fa-arrow-left"></i> Voltar para Artigos
+      <% end %>
+    </div>
+  </footer>
 
-  <!-- Botão para voltar ao topo -->
+  <%# --- BOTÃO VOLTAR AO TOPO --- %>
   <div class="back-to-top">
     <a href="#top">
       <i class="fas fa-arrow-up"></i>
     </a>
   </div>
-  <br>
 
-<div class="actions">
-  <div class="action-buttons-left">
-    <%= link_to 'Novo Fórum', new_article_forum_path(article_id: @article.id), class: "btn-new-forum" %>
-  </div>
-  <div class="action-buttons-right">
-    <%= link_to 'VOLTAR', articles_path, class: "btn-back" %>
-  </div>
-</div>
-
-<div class="forum-links">
-  <h4>Fóruns Relacionados</h4>
-  <ul>
-    <% @article.forums.each do |forum| %>
-      <li>
-        <%= link_to forum.title, forum_path(forum) %>
-      </li>
-    <% end %>
-  </ul>
 </div>

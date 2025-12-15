@@ -1,221 +1,229 @@
-.article-show {
-  padding: 20px;
-  color: $gainsboro;
-  position: relative;
+// app/assets/stylesheets/articles/_show.scss
+
+html { scroll-behavior: smooth; }
+
+// Container principal que limita a largura da página
+.article-show-container {
+  max-width: 1100px; // Mais largo para visual moderno
+  margin: 0 auto;
+  padding: 40px 20px;
   font-family: $body-font;
 
-  .author-section {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-
-    .avatar {
-      font-size: 3rem;
-      color: $light-blue;
-      margin-right: 20px;
-    }
-
-    .author-info {
-      h6 {
-        font-family: $body-font;
-        font-size: 15px;
-        color: $yellow;
-        margin: 0;
-      }
-
-      p {
-        font-family: $subtitle-font;
-        color: $hot-pink;
-        font-size: 15px;
-        margin: 0;
-      }
-    }
-  }
-
-  .header {
-    text-align: center;
-    margin-bottom: 20px;
-
-    h1 {
-      font-family: $body-font;
-      font-size: 2.5rem;
-      color: transparent;
-      background: linear-gradient(90deg, #ffc600, #36c90f, #ff0088);
-      -webkit-background-clip: text;
-      -webkit-text-stroke: 2px $yellow;
-      background-clip: text;
-      text-shadow: 0 2px 4px rgba(255, 102, 0, 0.836), 0 4px 6px rgba(255, 0, 136, 0.726), 0px -2px 5px rgba(255, 198, 0, 0.7);
-    }
-  }
-
-    .subtitle {
-      font-size: 15px;
-      color: lighten($blue-highlight, 20%);
-      margin-top: 10px;
-    }
-
-
-  .image {
-    text-align: center;
-    margin: 20px 0;
-
-    img {
-      width: 80%;
-      max-width: 800px;
-      border-radius: 10px;
-      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.5);
-    }
-  }
-
-  .content {
-    font-family: $body-font;
-    margin-top: 20px;
-    font-size: 1rem;
-    line-height: 1.6;
-    text-align: justify;
-    color: $gainsboro;
-  }
-
-  h1, h3, h2 {
-    font-family: $body-font;
-    color: $yellow;
-  }
-
-  .back-to-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 10;
-
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      background-color: $light-blue;
-      border-radius: 50%;
-      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
-      text-decoration: none;
-
-      i {
-        color: $blue-dark;
-        font-size: 1.5rem;
-      }
-
-      &:hover {
-        background-color: lighten($blue-highlight, 10%);
-        box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.5);
-      }
-    }
-  }
-  .btn-back {
-    text-decoration: none;
-    padding: 10px 20px;
-    font-size: 1rem;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-  }
-
-  .btn-back {
-    background: $light-blue;
-    color: $blue-dark;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.5);
-    }
-  }
-  .actions {
+  // === 1. HERO HEADER (Título + Latinha) ===
+  .article-hero {
     display: flex;
     justify-content: space-between;
-    margin-top: 20px;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 30px;
+    border-bottom: 1px solid rgba($purple-neon, 0.3);
+    padding-bottom: 30px;
 
-    .action-buttons-left {
+    // Lado Esquerdo (Texto)
+    .hero-content {
+      flex: 2; // Ocupa mais espaço
 
+      .term-badge {
+        display: inline-block;
+        background-color: rgba($purple-neon, 0.2);
+        color: $purple-neon;
+        font-size: 0.9rem;
+        font-weight: bold;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      h1 {
+        font-family: $headers-font;
+        font-size: 3.5rem; // Título bem grande
+        font-weight: 800;
+        color: $white;
+        line-height: 1.1;
+        text-shadow: 0 0 20px rgba($purple-neon, 0.5);
+      }
     }
 
-    .action-buttons-right {
-      .btn-back {
-        background-color: $blue-highlight-two;
-        color: white;
-        padding: 10px 15px;
-        border: none;
-        border-radius: 5px;
-        text-decoration: none;
-        cursor: pointer;
+    // Lado Direito (Latinha Gigante)
+    .hero-author {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      .author-avatar-large {
+        font-size: 5rem; // Ícone GIGANTE
+        color: $white;
+        background: linear-gradient(135deg, $purple-neon, lighten($purple-neon, 15%));
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba($purple-neon, 0.6); // Glow forte
+        margin-bottom: 15px;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
         &:hover {
-          background-color: $green;
+          transform: scale(1.1) rotate(5deg);
         }
       }
-    }
 
-    .btn-new-forum {
-      background-color: $blue-highlight-two;
-      color: white;
-      padding: 10px 15px;
-      border: none;
-      border-radius: 5px;
-      text-decoration: none;
-      cursor: pointer;
-
-      &:hover {
-        background-color: $green;
+      .author-details {
+        p { margin: 0; color: $gray; font-size: 0.9rem; }
+        h3 { margin: 0; color: $purple-neon; font-size: 1.5rem; font-weight: bold; }
       }
     }
   }
-}
 
-.forum-links {
-  margin-top: 20px;
+  // === 2. IMAGEM DE CAPA WIDE ===
+  .featured-image-container {
+    margin-bottom: -40px; // Puxa para dentro do card abaixo
+    position: relative;
+    z-index: 10;
+    text-align: center;
 
-  ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  li {
-    margin-bottom: 10px;
-  }
-
-  a {
-    margin-top: 10px;
-    display: inline-block;
-    color: $yellow;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-
-    &:hover {
-      background-color: $orange;
-      color: $gainsboro;
-      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
-      transform: translateY(-3px);
-    }
-
-    &:focus {
-      outline: none;
-      box-shadow: 0 0 10px $yellow;
+    .featured-image {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border: 3px solid $dark-card;
     }
   }
+
+  // === 3. CARD DE CONTEÚDO (PAPEL) ===
+  .article-content-card {
+    background-color: #f8f9fa; // Fundo quase branco (papel)
+    color: #212529;            // Texto escuro para leitura
+    padding: 80px 50px 50px 50px; // Padding extra no topo para a imagem
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba($purple-neon, 0.1);
+    position: relative;
+    z-index: 5;
+
+    // Ajustes de tipografia para leitura
+    .content {
+      font-size: 1.15rem; // Fonte ligeiramente maior
+      line-height: 1.8;
+      max-width: 800px; // O texto não fica largo demais
+      margin: 0 auto;   // Centraliza o bloco de texto
+
+      p { margin-bottom: 25px; }
+
+      // Títulos dentro do texto
+      h2, h3 {
+        font-family: $headers-font;
+        color: #111;
+        font-weight: 800;
+        margin-top: 40px;
+      }
+
+      h2 {
+        font-size: 2.2rem;
+        border-bottom: 3px solid $purple-neon;
+        display: inline-block;
+        padding-bottom: 10px;
+      }
+      h3 { font-size: 1.8rem; color: $purple-neon; }
+
+      // Blocos de código (Terminal style)
+      pre {
+        background: #0d1117; // Fundo GitHub Dark
+        border-radius: 12px;
+        padding: 25px;
+        border: 1px solid #30363d;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+        code {
+          font-family: 'Fira Code', 'Courier New', monospace;
+          color: #e6edf3;
+          background: none;
+        }
+      }
+
+      // Citações
+      blockquote {
+        border-left: 5px solid $purple-neon;
+        background: #e9ecef;
+        padding: 20px 30px;
+        font-style: italic;
+        border-radius: 0 10px 10px 0;
+        color: #495057;
+      }
+    }
+  }
+
+  // === 4. RODAPÉ DE AÇÕES ===
+  .article-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba($gainsboro, 0.2);
+
+    // Botões Neon Modernos
+    .btn-neon-primary, .btn-neon-outline {
+      padding: 12px 25px;
+      border-radius: 50px; // Botões redondos
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+
+      i { font-size: 1.1rem; }
+    }
+
+    .btn-neon-primary {
+      background: linear-gradient(45deg, $purple-neon, lighten($purple-neon, 20%));
+      color: $white;
+      box-shadow: 0 4px 15px rgba($purple-neon, 0.4);
+      &:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba($purple-neon, 0.6); }
+    }
+
+    .btn-neon-outline {
+      background: transparent;
+      border: 2px solid $purple-neon;
+      color: $purple-neon;
+      &:hover { background: $purple-neon; color: $white; }
+    }
+  }
+
+  // Botão Voltar ao Topo
+  .back-to-top {
+    position: fixed; bottom: 30px; right: 30px; z-index: 100;
+    a {
+      display: flex; align-items: center; justify-content: center;
+      width: 50px; height: 50px;
+      background-color: $purple-neon; color: $white;
+      border-radius: 50%; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      text-decoration: none; transition: all 0.3s;
+      &:hover { transform: translateY(-5px); box-shadow: 0 0 20px $purple-neon; }
+    }
+  }
 }
 
-h4 {
-  color: $gainsboro;
-  text-align: center;
-  position: relative;
-  margin-bottom: 20px;
-  margin-top: 65px;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, $green, $sky_blue);
+// Responsividade para telas menores
+@media (max-width: 768px) {
+  .article-show-container {
+    .article-hero {
+      flex-direction: column-reverse; // Latinha vai para cima do título no celular
+      text-align: center;
+      .hero-content h1 { font-size: 2.5rem; }
+    }
+    .article-content-card { padding: 60px 20px 30px 20px; }
+    .article-footer-actions {
+      flex-direction: column; gap: 20px;
+      .btn-neon-primary, .btn-neon-outline { width: 100%; justify-content: center; }
+    }
   }
 }
