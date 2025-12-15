@@ -1,148 +1,114 @@
 .terms-page {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 20px;
-  color: $gainsboro;
-  text-align: center;
+  padding: 40px 20px;
+  color: $off-white;
+  background-color: $dark-bg;
+  min-height: 80vh;
 
+  // --- CABEÇALHO ---
   .header {
-    position: relative;
-    margin-bottom: 30px;
+    text-align: center;
+    margin-bottom: 50px;
+
+    i {
+      font-size: 3.5rem;
+      color: $purple-neon;
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px rgba(137, 87, 229, 0.4);
+    }
 
     h1 {
-      margin-top: 20px;
       font-family: $headers-font;
       font-size: 3rem;
-      color: transparent;
-      background: linear-gradient(90deg, #ffc600, #36c90f, #ff0088);
-      -webkit-background-clip: text;
-      -webkit-text-stroke: 2px $yellow;
-      background-clip: text;
-      text-shadow: 0 2px 4px rgba(255, 102, 0, 0.836), 0 4px 6px rgba(255, 0, 136, 0.726), 0px -2px 5px rgba(255, 198, 0, 0.7);
+      font-weight: 800;
+      color: $white;
+      text-shadow: 0 0 10px rgba(137, 87, 229, 0.3);
       position: relative;
+      margin-bottom: 20px;
     }
+
+    // Linha decorativa
     h1::after {
       content: "";
       position: absolute;
       left: 50%;
-      bottom: -10px;
+      bottom: -15px;
       transform: translateX(-50%);
-      width: 400px;
+      width: 100px;
       height: 4px;
-      background: linear-gradient(90deg, $green, $sky_blue);
-    }
-
-    i {
-      font-size: 3rem;
-      color: $gainsboro;
-      margin-bottom: 10px;
-      text-shadow: 0 4px 4px $hot-pink;
+      background: $purple-neon;
+      border-radius: 2px;
+      box-shadow: 0 0 10px $purple-neon;
     }
   }
 
+  // --- BARRA DE BUSCA (Igual Artigos) ---
   .search-bar {
-    margin: 20px auto;
+    margin: 0 auto 50px auto;
     width: 100%;
     max-width: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+
+    form { width: 100%; display: flex; }
+
+    .search-input {
+      width: 100%;
+      background-color: $dark-card;
+      border: 1px solid $gray;
+      color: $white;
+      border-radius: 30px;
+      padding: 15px 25px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $purple-neon;
+        box-shadow: 0 0 15px rgba(137, 87, 229, 0.4);
+      }
+    }
   }
 
- .search-bar form {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .search-input {
-    width: 100%;
-    max-width: none;
-    border: 2px solid $blue-dark;
-    background-color: $gainsboro;
-    color: $primary;
-    box-shadow: 0 4px 15px $yellow;
-    border-radius: 20px;
-    padding: 10px 20px 10px 45px;
-    outline: none;
-  }
-
+  // --- GRID DE TERMOS ---
   .terms-container {
-    flex: 1;
-    margin: 20px auto 40px auto;
-    padding: 20px;
-    width: 80%;
-    max-width: 600px;
-    background: $gainsboro;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px $yellow;
-    border: 2px solid $blue-dark;
-    overflow-y: auto; /* Scroll caso os itens ultrapassem a altura */
-    max-height: 300px; /* Altura máxima para ativar o scroll */
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
 
-    &::-webkit-scrollbar {
-      width: 10px; /* Largura do scrollbar */
-      background-color: $gainsboro; /* Cor do fundo do scrollbar */
-      border-radius: 25px;
-      margin: 5px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: $blue-dark; /* Cor da parte que desliza */
-      border-radius: 25px; /* Deixa arredondado */
-      border: 2px solid $blue-dark; /* Contorno da parte que desliza */
-    }
-
-    &::-webkit-scrollbar-thumb:hover {
-      background-color: lighten($sky_blue, 10%); /* Cor mais clara ao passar o mouse */
-    }
-
-    &::-webkit-scrollbar-track {
-      background-color: darken($blue-dark, 10%); /* Fundo do track */
-      border-radius: 25px; /* Arredondamento do track */
-      margin: 50px;
-    }
-
+    // Layout em Grid para ficar moderno
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
   }
 
   .term-item {
-    margin-bottom: 15px;
+    margin: 0; // Reset
   }
 
   .term-link {
-    display: block;
-    text-align: center;
-    width: 100%;
-    padding: 15px;
-    background: $blue-highlight;
-    color: $light-blue;
-    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: $dark-card;          // Card escuro
+    color: $white;
+    border: 1px solid rgba(137, 87, 229, 0.3); // Borda roxa sutil
+    border-radius: 12px;
     text-decoration: none;
-    font-weight: bold;
-    font-size: 1.2rem;
-    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    height: 100%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 
     &:hover {
-      background: lighten($blue-highlight-two, 10%);
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+      transform: translateY(-5px);
+      border-color: $purple-neon;
+      background: rgba(137, 87, 229, 0.1);
+      box-shadow: 0 0 15px rgba(137, 87, 229, 0.3);
+      color: $purple-neon;
     }
   }
-}
-
-.content-wrapper {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-html,
-body {
-  height: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
 }

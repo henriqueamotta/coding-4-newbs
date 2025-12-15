@@ -13,17 +13,11 @@ class TermsController < ApplicationController
 
   def show
     authorize @term
-    markdown = Redcarpet::Markdown.new(Redcarpet::Render::HTML.new(render_options = {}))
-    @description_html = markdown.render(@term.description).html_safe
 
-    @related_articles = Article.where("name ILIKE ? OR content ILIKE ?", "%#{@term.name}%", "%#{@term.name}%")
+    @related_articles = Article.where(term_id: @term.id)
+                               .or(Article.where("content ILIKE ?", "%#{@term.name}%"))
+                               .distinct
                                .order(created_at: :desc)
-                               .limit(5)
-
-    @related_articles_content_html = {}
-    @related_articles.each do |article|
-      @related_articles_content_html[article.id] = markdown.render(article.content).html_safe
-    end
   end
 
   def new

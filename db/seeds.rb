@@ -20,7 +20,7 @@ puts "✅ Usuários criados!"
 puts "📚 Criando Conteúdo (Termos + Artigos)..."
 
 # Definição dos dados
-# NOTA: Substituímos as URLs externas por 'placehold.co' para garantir que o seed nunca quebre.
+# NOTA: Substituindo as URLs externas por 'placehold.co' para garantir que o seed nunca quebre.
 data = [
   {
     term_name: "Active Record",
