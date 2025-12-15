@@ -5,15 +5,17 @@
   align-items: center;
   background-color: $dark-bg; // Era $blue-dark
   color: $off-white;          // Era $light-blue
-  min-height: 85vh;           // Garante altura mínima
+  flex: 1;
+  width: 100%;
+  padding: 20px 0;
 
   .logo-container {
     text-align: center;
 
     .logo {
-      width: 350px;
+      width: 280px;
       height: auto;
-      margin-bottom: 20px;
+      margin-bottom: -60px;
     }
   }
 
