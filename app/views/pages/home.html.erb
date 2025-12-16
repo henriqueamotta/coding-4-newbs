@@ -1,15 +1,12 @@
 <div class="homepage">
-  <div class="logo-container text-center mt-5">
+  <div class="logo-container text-center">
 
-    <%# 1. Conectando o Controller no Wrapper data-controller: Liga o arquivo JS 'hover_card_controller.js', %>
-    <%# data-action: Diz "quando mover o mouse, execute a função 'follow'. Quando sair, 'reset'" %>
     <div class="logo-wrapper"
          data-controller="hover-card"
          data-action="mousemove->hover-card#follow mouseleave->hover-card#reset">
 
       <%= image_tag "logo.png", alt: "Coding 4 Newbs Logo", class: "logo" %>
 
-      <%# Identificando o alvo (Target) data-hover-card-target: Diz ao JS "este é o elemento que você deve mover" %>
       <div class="speech-bubble" data-hover-card-target="card">
         <%= "Olá! Eu sou o Latinha! Estou aqui para te ajudar com suas dúvidas!" %>
       </div>
@@ -19,7 +16,7 @@
 
   <h5 class="text-lime">Procure no C4N:</h5>
 
-  <div class="search-bar terms-page">
+  <div class="search-bar">
     <form action="<%= search_path %>" method="get">
       <input type="text" name="query" placeholder="Procurar..." class="search-input" />
     </form>
