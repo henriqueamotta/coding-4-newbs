@@ -1,40 +1,29 @@
-<%# WRAPPER DA PÁGINA INTEIRA %>
-<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 85vh;">
+<%= turbo_frame_tag "latinha_chat",
+    class: "d-flex flex-column h-100",
+    data: { controller: "chat-ai" } do %>
 
-  <%# Cabeçalho %>
-  <div class="text-center mb-3">
-    <% if Rails.application.assets.find_asset("logoia.png") || Rails.application.assets.find_asset("logoia.jpg") %>
-      <%= image_tag "logoia.png", alt: "Logo Latinha", class: "chat-logo", style: "max-width: 100px;" %>
+  <%# --- ÁREA DAS MENSAGENS --- %>
+  <div id="questions"
+       class="flex-grow-1 overflow-auto p-3"
+       data-chat-ai-target="questions"
+       style="scroll-behavior: smooth;">
+
+    <% if @questions.any? %>
+      <%= render @questions %>
     <% else %>
-      <i class="fas fa-robot fa-3x text-neon"></i>
+      <%# Placeholder minimalista (sem logo gigante) %>
+      <div class="d-flex flex-column align-items-center justify-content-center h-75 text-white-50">
+        <i class="fas fa-comment-dots fa-3x mb-3 opacity-50"></i>
+        <p class="fs-6 m-0">Olá! Eu sou o Latinha.</p>
+        <p class="small">Pergunte algo abaixo!</p>
+      </div>
     <% end %>
-    <h1 class="mt-2 text-neon">Latinha Responde</h1>
+
   </div>
 
-  <%# Turbo Frame do Chat %>
-  <%= turbo_frame_tag "latinha_chat", class: "d-flex flex-column w-100 flex-grow-1 shadow-lg rounded overflow-hidden", style: "max-width: 700px;" do %>
+  <%# --- ÁREA DO FORMULÁRIO --- %>
+  <div class="mt-auto border-top border-secondary bg-dark p-2">
+    <%= render "questions/form", question: @question %>
+  </div>
 
-    <%# Área das Mensagens %>
-    <div id="questions"
-         class="flex-grow-1 overflow-auto p-3 bg-dark text-white"
-         data-chat-ai-target="questions">
-
-      <% if @questions.any? %>
-        <%= render @questions %>
-      <% else %>
-        <div class="text-center text-white-50 mt-5 pt-4">
-          <i class="fas fa-comments fa-3x mb-3 opacity-50"></i>
-          <p class="fs-5">Ainda não há mensagens.</p>
-          <p class="small">Faça a primeira pergunta abaixo!</p>
-        </div>
-      <% end %>
-    </div>
-
-    <%# Área do Formulário %>
-    <div class="mt-auto p-0 border-top border-secondary bg-dark">
-      <%= render "questions/form", question: @question %>
-    </div>
-
-  <% end %>
-
-</div>
+<% end %>

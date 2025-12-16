@@ -43,7 +43,6 @@ $popover-border-color:  $purple-neon;
 @import "config/fonts";
 @import "bootstrap";
 @import "font-awesome";
-
 @import "components/index";
 @import "pages/index";
 @import "components/footer";
@@ -58,3 +57,4 @@ $popover-border-color:  $purple-neon;
 @import "questions/index";
 @import "search/index";
 @import "forum/new";
+@import "components/chat_widget";

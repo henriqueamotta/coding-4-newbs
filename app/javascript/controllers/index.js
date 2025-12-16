@@ -10,6 +10,9 @@ application.register("chat-ai", ChatAiController)
 import ChatWidgetController from "./chat_widget_controller"
 application.register("chat-widget", ChatWidgetController)
 
+import ChatbotController from "./chatbot_controller"
+application.register("chatbot", ChatbotController)
+
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
