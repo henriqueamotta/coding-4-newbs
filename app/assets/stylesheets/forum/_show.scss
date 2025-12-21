@@ -1,85 +1,233 @@
-.title {
-    color: $blue;
-}
+.forum-show-page {
+  padding: 40px 20px;
+  background-color: $dark-bg;
+  color: $off-white;
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: $body-font;
 
-.container-title {
-    background-color: $gainsboro;
-    border: 1px solid $yellow;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    max-width: 90%;
-    margin: auto;
-}
+  // --- PERGUNTA PRINCIPAL ---
+  .question-container {
+    background-color: $dark-card;
+    border: 1px solid $purple-neon;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 25px rgba(137, 87, 229, 0.1);
 
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 15px;
 
-.container-messages {
-    background-color: $gainsboro;
-    border: 1px solid $orange;
-    border-radius: 8px;
-    padding: 20px;
-    max-width: 90%;
-    margin: auto;
-    margin-top: 20px;
-}
+      h1 {
+        font-family: $headers-font;
+        font-size: 2rem;
+        color: $white;
+        margin: 0;
+        line-height: 1.2;
+        flex: 1;
+      }
 
-.message-content {
-    white-space: pre-wrap; /* Preserva quebras de linha */
-    word-wrap: break-word; /* Quebra palavras longas para evitar overflow */
-    line-height: 1.5; /* Adiciona espaçamento entre linhas */
-    margin-bottom: 0;
+      // Badge do Artigo (Novo)
+      .article-badge {
+        background-color: rgba(137, 87, 229, 0.15);
+        color: $purple-neon;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        text-decoration: none;
+        border: 1px solid rgba(137, 87, 229, 0.3);
+        transition: all 0.2s;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: $purple-neon;
+          color: $white;
+          box-shadow: 0 0 10px $purple-neon;
+        }
+      }
+    }
+
+    .meta-info {
+      font-size: 0.9rem;
+      color: $gray;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 15px;
+      display: flex;
+      gap: 20px;
+
+      span { display: flex; align-items: center; gap: 8px; }
+      i { color: $purple-neon; }
+      .author { color: $off-white; font-weight: 500; }
+    }
+
+    .content {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: $off-white;
+      white-space: pre-wrap;
+    }
+
+    .actions {
+      margin-top: 25px;
+      text-align: right;
+
+      .btn-delete {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #ff4d4d;
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        border: 1px solid rgba(255, 77, 77, 0.3);
+        border-radius: 8px;
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: rgba(255, 77, 77, 0.1);
+          border-color: #ff4d4d;
+        }
+      }
+    }
   }
 
-.container-coments {
-  background-color: $gainsboro;
-  border: 1px solid $orange;
-  border-radius: 8px;
-  padding: 20px;
-  max-width: 90%;
-  margin: auto;
-  margin-top: 20px;
-}
+  // --- SEÇÃO DE RESPOSTAS ---
+  .answers-section {
+    h3 {
+      font-family: $headers-font;
+      color: $white;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      i { color: $purple-neon; }
+    }
 
+    .message-card {
+      background-color: lighten($dark-bg, 3%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
 
-.container-pub {
-    background-color: $gainsboro;
-    border: 1px solid $orange;
-    border-radius: 8px;
-    padding: 20px;
-    max-width: 90%;
-    margin: auto;
-    margin-top: 15px;
-    margin-bottom: 20px;
-}
+      &:hover {
+        border-color: rgba(137, 87, 229, 0.3);
+      }
 
-.text-area {
-    width: 100%;
-}
+      .message-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 0.85rem;
 
-.text-label {
-    padding: 10px;
-}
+        .user-info {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          color: $white;
 
-.btn-delete {
-    display: inline-block; /* Torna o botão inline, mas permite ajustes de padding e margens */
-    padding: 10px 15px; /* Ajuste o tamanho do botão (altura e largura) */
-    border-radius: 12px; /* Borda arredondada */
-    background-color: #e74c3c; /* Cor de fundo padrão */
-    color: white; /* Cor do texto */
-    font-size: small; /* Tamanho do texto */
-    // font-weight: bold; /* Negrito para o texto */
-    text-align: center; /* Alinha o texto no centro */
-    border: none; /* Remove borda padrão */
-    cursor: pointer; /* Adiciona cursor de ponteiro no hover */
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
+          .avatar-circle {
+            width: 30px; height: 30px;
+            background: rgba(137, 87, 229, 0.2);
+            color: $purple-neon;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+          }
+        }
 
-.btn-delete:hover {
-    background-color: #c0392b; /* Cor mais escura no hover */
-    transform: scale(1.05); /* Aumenta ligeiramente o tamanho no hover */
-}
+        .time { color: $gray; font-size: 0.8rem; }
+      }
 
-h4 {
-  font-family: $body-font;
+      .message-body {
+        color: $off-white;
+        line-height: 1.5;
+        font-size: 1rem;
+      }
+
+      .message-actions {
+        text-align: right;
+        margin-top: 10px;
+        .link-delete {
+          color: $gray;
+          font-size: 0.8rem;
+          text-decoration: none;
+          &:hover { color: #ff4d4d; }
+        }
+      }
+    }
+
+    .empty-comments {
+      text-align: center;
+      color: $gray;
+      padding: 30px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 10px;
+      i { font-size: 2rem; margin-bottom: 10px; opacity: 0.5; }
+    }
+  }
+
+  // --- FORMULÁRIO DE RESPOSTA ---
+  .new-answer-form {
+    margin-top: 50px;
+    background-color: $dark-card;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(137, 87, 229, 0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+    h4 {
+      color: $white;
+      margin-bottom: 20px;
+      font-family: $headers-font;
+    }
+
+    textarea {
+      width: 100%;
+      background-color: $dark-bg; // Fundo preto no input
+      border: 1px solid $gray;
+      color: $white;
+      border-radius: 10px;
+      padding: 15px;
+      font-family: inherit;
+      resize: vertical;
+
+      &:focus {
+        outline: none;
+        border-color: $purple-neon;
+        box-shadow: 0 0 10px rgba(137, 87, 229, 0.3);
+      }
+    }
+
+    .form-footer {
+      margin-top: 15px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-submit {
+      background: linear-gradient(45deg, $purple-neon, #bc8cff);
+      color: $white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(137, 87, 229, 0.3);
+      transition: all 0.3s;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(137, 87, 229, 0.5);
+      }
+    }
+  }
 }

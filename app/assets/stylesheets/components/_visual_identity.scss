@@ -1,0 +1,87 @@
+// Títulos Neon
+.text-neon {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(137, 87, 229, 0.7);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+// Navbar Sólida
+.navbar {
+  background-color: #161b22 !important;
+  border-bottom: 1px solid #30363d;
+  .nav-link { color: #c9d1d9 !important; font-weight: 600; }
+  .nav-link:hover { color: #fff !important; text-shadow: 0 0 8px rgba(255,255,255,0.5); }
+  .nav-link.active { color: #8957e5 !important; }
+}
+
+// Cards
+.card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0, 0.4);
+    border-color: #8957e5;
+  }
+}
+
+// Botões
+.btn-primary {
+  background: linear-gradient(45deg, #8957e5, #bc8cff);
+  border: none;
+  font-weight: 700;
+  &:hover {
+    background: linear-gradient(45deg, #7443c9, #a87bf0);
+    box-shadow: 0 0 15px rgba(137, 87, 229, 0.4);
+  }
+}
+
+// Balão da Home (Speech Bubble)
+.speech-bubble {
+  background-color: #ffffff !important;       // Fundo Branco Puro
+  color: #212529 !important;                  // Texto Cinza Escuro (quase preto)
+  border: 2px solid #000000 !important;       // Borda preta estilo quadrinho
+
+  // Sombra "dura" deslocada para efeito Pop Art/Quadrinho
+  box-shadow: 5px 5px 0px rgba(0,0,0,1) !important;
+
+  font-weight: 600;                           // Texto um pouco mais grosso
+  border-radius: 15px;                        // Cantos arredondados
+
+  // Garante que todos os textos internos também sigam o esquema de cores
+  &, p, span, div { color: #212529 !important; }
+
+  // Setinha
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -15px; // Um pouco mais baixo que o branco
+    left: 50%;
+    transform: translateX(-50%);
+    border-style: solid;
+    border-width: 15px 15px 0 15px;
+    border-color: #000000 transparent transparent transparent !important;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; // Fica por cima do preto
+    left: 50%;
+    transform: translateX(-50%);
+    border-style: solid;
+    border-width: 12px 12px 0 12px;
+    border-color: #ffffff transparent transparent transparent !important;
+  }
+}
+
+// 2. Chatbot
+#latinha_chat, .chat-window, .chat-body {
+  color: #ffffff !important;
+  input, textarea {
+    color: #ffffff !important;
+    background-color: #0d1117 !important;
+    border-color: #30363d !important;
+  }
+  ::placeholder { color: #6e7681 !important; opacity: 1; }
+}

@@ -1,14 +1,22 @@
 <div class="homepage">
-  <div class="logo-container text-center mt-5">
-    <div class="logo-wrapper">
+  <div class="logo-container text-center">
+
+    <div class="logo-wrapper"
+         data-controller="hover-card"
+         data-action="mousemove->hover-card#follow mouseleave->hover-card#reset">
+
       <%= image_tag "logo.png", alt: "Coding 4 Newbs Logo", class: "logo" %>
-      <div class="speech-bubble">
+
+      <div class="speech-bubble" data-hover-card-target="card">
         <%= "Olá! Eu sou o Latinha! Estou aqui para te ajudar com suas dúvidas!" %>
       </div>
+
     </div>
   </div>
+
   <h5 class="text-lime">Procure no C4N:</h5>
-   <div class="search-bar terms-page">
+
+  <div class="search-bar">
     <form action="<%= search_path %>" method="get">
       <input type="text" name="query" placeholder="Procurar..." class="search-input" />
     </form>

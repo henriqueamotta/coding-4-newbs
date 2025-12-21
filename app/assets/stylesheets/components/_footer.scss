@@ -4,6 +4,7 @@ html, body {
   padding: 0;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 .layout {
@@ -14,48 +15,54 @@ html, body {
 
 .footer {
   margin-top: auto;
-  background: $blue-dark;
+
+  // Identidade Dark
+  background-color: $dark-card;       // Mesmo tom da Navbar e Cards
+
+  // A Linha Neon Superior
+  border-top: 1px solid $purple-neon;
+  box-shadow: 0 -4px 20px rgba(137, 87, 229, 0.15); // Glow subindo suave
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100px;
-  min-height: 100px;
+  height: 80px;      // Um pouco mais compacto
+  min-height: 80px;
   padding: 0px 50px;
-  color: $light-blue;
-  box-shadow: inset 0px 4px $orange;
+  color: $gray;      // Texto cinza para não cansar a vista
 }
+
 .footer-links {
   display: flex;
   align-items: center;
-}
-.footer-links a {
-  color: $light-blue;
-  text-decoration: none;
-  font-size: 11px;
-  padding: 0px 10px;
-}
-.footer-links a:hover {
-  opacity: 0.5;
-}
 
-.footer-links i {
-  color: $light-blue;
-  font-size: 24px;
-  margin-left: 5px;
-}
+  a {
+    color: $off-white;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 0px 10px;
+    transition: color 0.2s;
 
-.footer-links .git-bia i {
-  color: $green;
-}
+    &:hover {
+      color: $purple-neon; // Links ficam roxos no hover
+      text-shadow: 0 0 5px $purple-neon;
+    }
+  }
 
-.footer-links .git-douglas i {
-  color: $sky_blue;
-}
+  // Ícones do Github (Mantendo a personalidade de cada um, mas ajustando brilho)
+  i {
+    font-size: 24px;
+    margin-left: 10px;
+    transition: transform 0.2s;
 
-.footer-links .git-henrique i {
-  color: $orange;
-}
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
 
-.footer-links .git-yan i {
-  color: $hot-pink;
+  // Cores individuais (Ajustadas para brilhar no fundo preto)
+  .git-bia i { color: #2ea043; text-shadow: 0 0 10px #2ea043; }      // Verde
+  .git-douglas i { color: #58a6ff; text-shadow: 0 0 10px #58a6ff; }  // Azul
+  .git-henrique i { color: #f0883e; text-shadow: 0 0 10px #f0883e; } // Laranja
+  .git-yan i { color: #d2a8ff; text-shadow: 0 0 10px #d2a8ff; }      // Roxo/Rosa
 }

@@ -1,48 +1,99 @@
-<div class="container-title">
-  <h1 class="title"><%= @forum.title %></h1>
-  <h4>
-    Artigo relacionado:
-    <%= link_to @forum.article.name, article_path(@forum.article), class: "link-list" %>
-  </h4>
-  <p><%= @forum.content %></p>
-  <p>Autor: <%= @forum.user.email.match(/([^@]+)@/)[1] %></p>
+<div class="forum-show-page">
 
-  <% if policy(@forum).destroy? %>
-    <%= link_to 'Excluir Fórum', forum_path(@forum),
-                data: { turbo_method: :delete, turbo_confirm: 'Você tem certeza que deseja excluir este fórum?' },
-                class: 'btn btn-danger' %>
-  <% end %>
-</div>
+  <%# --- BLOCO DA PERGUNTA (Main Topic) --- %>
+  <div class="question-container">
 
-<div class="container-messages">
-  <h3>Comentários</h3>
+    <div class="header-row">
+      <h1><%= @forum.title %></h1>
 
-  <div class="container-coments">
-    <ul>
-      <% @messages.each do |message| %>
-          <h5 class="message-content"><%= message.user.email.match(/([^@]+)@/)[1] %></h5>
-          <p>"<%= message.content %>"
-          <br>
-          <% if policy(message).destroy? %>
-            <%= link_to 'Excluir Comentário', message_path(message),
-                        data: { turbo_method: :delete, turbo_confirm: 'Você tem certeza que deseja excluir esta mensagem?' } %>
-          <% end %></p>
-          <br>
+      <%# Badge do Artigo Relacionado %>
+      <% if @forum.article %>
+        <%= link_to article_path(@forum.article), class: "article-badge" do %>
+          <i class="fas fa-book-open"></i> <%= @forum.article.name %>
+        <% end %>
       <% end %>
-    </ul>
+    </div>
+
+    <div class="meta-info">
+      <span class="author">
+        <i class="fas fa-user-astronaut"></i>
+        <%= @forum.user.email.match(/([^@]+)@/)[1] %>
+      </span>
+      <span class="date">
+        <i class="far fa-clock"></i> <%= @forum.created_at.strftime("%d/%m/%Y") %>
+      </span>
+    </div>
+
+    <div class="content">
+      <%# simple_format ajuda a manter parágrafos e quebras de linha do texto %>
+      <%= simple_format(@forum.content) %>
+    </div>
+
+    <div class="actions">
+       <%# Botão de Excluir (Com Pundit e Turbo) %>
+       <% if policy(@forum).destroy? %>
+         <%= link_to forum_path(@forum),
+              data: { turbo_method: :delete, turbo_confirm: 'Você tem certeza que deseja excluir este fórum?' },
+              class: "btn-delete" do %>
+            <i class="fas fa-trash-alt"></i> Excluir Tópico
+         <% end %>
+       <% end %>
+    </div>
   </div>
-</div>
 
-<div class="container-pub">
-  <h3>Adicionar Comentário</h3>
-  <%= form_with(model: [@forum, Message.new], local: true) do |form| %>
-    <div class="text-label">
-      <%= form.label :content %>
-      <%= form.text_area :content, class: "text-area" %>
-    </div>
+  <%# --- LISTA DE COMENTÁRIOS --- %>
+  <div class="answers-section">
+    <h3><i class="fas fa-comments"></i> Comentários (<%= @messages.count %>)</h3>
 
-    <div>
-      <%= form.submit "Enviar" %>
-    </div>
-  <% end %>
+    <% if @messages.any? %>
+      <% @messages.each do |message| %>
+        <div class="message-card">
+          <div class="message-header">
+            <div class="user-info">
+              <span class="avatar-circle"><i class="fas fa-user"></i></span>
+              <strong><%= message.user.email.match(/([^@]+)@/)[1] %></strong>
+            </div>
+            <span class="time"><%= time_ago_in_words(message.created_at) %> atrás</span>
+          </div>
+
+          <div class="message-body">
+            <%= simple_format(message.content) %>
+          </div>
+
+          <div class="message-actions">
+            <% if policy(message).destroy? %>
+              <%= link_to message_path(message),
+                  data: { turbo_method: :delete, turbo_confirm: 'Você tem certeza que deseja excluir esta mensagem?' },
+                  class: "link-delete" do %>
+                 <i class="fas fa-times"></i> Excluir
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="empty-comments">
+        <i class="far fa-comment-dots"></i>
+        <p>Ninguém respondeu ainda. Seja o primeiro!</p>
+      </div>
+    <% end %>
+  </div>
+
+  <%# --- FORMULÁRIO DE RESPOSTA --- %>
+  <div class="new-answer-form">
+    <h4><i class="fas fa-pen"></i> Adicionar Comentário</h4>
+
+    <%# Mantendo seu form_with %>
+    <%= form_with(model: [@forum, Message.new], local: true) do |form| %>
+
+      <div class="form-group">
+        <%= form.text_area :content, class: "text-area", placeholder: "Escreva sua resposta aqui... Seja gentil e técnico!", rows: 4 %>
+      </div>
+
+      <div class="form-footer">
+        <%= form.submit "Enviar Resposta", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+
 </div>

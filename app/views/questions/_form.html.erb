@@ -1,21 +1,26 @@
 <%= simple_form_for question, html: {
       id: "question_form",
       class: "custom-chat-form w-100",
-      data: { controller: "chat-ai", action: "turbo:submit-end->chat-ai#reset" }
+      data: { action: "turbo:submit-end->chat-ai#reset" }
     } do |f| %>
 
   <div class="input-group">
     <%= f.input :user_question,
-        label: false,
-        wrapper: false,
-        placeholder: "Digite sua dúvida...",
-        input_html: {
-          class: "form-control border-secondary bg-dark text-white", # Estilo Dark Mode
-          style: "border-right: 0;", # Remove borda direita para colar no botão
-          autocomplete: "off",
-          data: { action: "keydown->chat-ai#submitOnEnter", chat_ai_target:"input" }
-        } %>
+      label: false,
+      wrapper: false,
+      placeholder: "Digite sua dúvida...",
+      input_html: {
+        class: "form-control border-secondary bg-dark text-white",
+        style: "border-right: 0;",
+        autocomplete: "off",
+        data: {
+          chat_ai_target: "input",  # Alvo para o JS limpar/focar
+          action: "keydown->chat-ai#submitOnEnter" # Envia com Enter
+        }
+      }
+    %>
 
+    <%# Botão de Enviar %>
     <button type="submit" id="new-question-button" class="btn btn-outline-secondary border-start-0 text-primary">
       <i class="fas fa-paper-plane"></i>
     </button>

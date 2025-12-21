@@ -1,32 +1,45 @@
-<div class="content-wrapper term-show-page">
+<div class="term-show-page">
+
+  <%# --- CABEÇALHO --- %>
   <div class="header">
     <h2><%= @term.name %></h2>
   </div>
 
+  <%# --- CARD DE DEFINIÇÃO --- %>
   <div class="description-container">
-    <p><%= @description_html %></p>
+    <p><%= @term.description %></p>
   </div>
 
-   <div class="related-articles">
-    <h3>Artigos Relacionados</h3>
+  <%# --- ARTIGOS RELACIONADOS (LÓGICA NOVA) --- %>
+  <div class="related-articles">
+    <h3>| Artigos Relacionados</h3>
 
     <% if @related_articles.any? %>
       <ul class="article-list">
         <% @related_articles.each do |article| %>
           <li class="article-item">
-            <h4><%= link_to article.name, article_path(article), class: "article-link" %></h4>
+            <%= link_to article.name, article_path(article), class: "article-link" %>
+
+            <%# Mostra um trechinho do texto para dar contexto %>
             <p class="related-article-content">
-              <%= truncate(strip_tags(@related_articles_content_html[article.id]), length: 100) %>
+              <%= truncate(strip_tags(markdown(article.content)), length: 150) %>
             </p>
           </li>
         <% end %>
       </ul>
     <% else %>
-      <p>Não há artigos relacionados a este termo ainda.</p>
+      <%# Mensagem amigável caso realmente não ache nada %>
+      <div style="text-align: center; color: #666; margin-top: 20px;">
+        <p>Não há artigos citando este termo ainda.</p>
+      </div>
     <% end %>
   </div>
 
+  <%# --- BOTÃO VOLTAR --- %>
   <div class="actions">
-    <%= link_to 'VOLTAR', terms_path, class: "btn-back" %>
+    <%= link_to terms_path, class: "btn-back" do %>
+      <i class="fas fa-arrow-left"></i> VOLTAR
+    <% end %>
   </div>
+
 </div>

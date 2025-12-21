@@ -1,0 +1,151 @@
+.chat-widget-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  font-family: $body-font;
+
+  // --- JANELA DO CHAT ---
+  .chat-window {
+    width: 380px;
+    height: 550px;
+    background-color: $dark-card;
+    border: 1px solid $purple-neon;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(137, 87, 229, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &.d-none {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      pointer-events: none;
+    }
+  }
+
+  // --- CABEÇALHO ---
+  .chat-header {
+    background: linear-gradient(90deg, darken($dark-bg, 5%), $dark-card);
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba($purple-neon, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h5 {
+      font-family: $headers-font;
+      color: $white;
+      margin: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      i { color: $purple-neon; }
+    }
+
+    .btn-minimize {
+      background: transparent;
+      border: none;
+      color: $gray;
+      transition: color 0.2s;
+      &:hover { color: $white; }
+    }
+  }
+
+  // --- CORPO DO CHAT ---
+  .chat-body {
+    flex-grow: 1;
+    background-color: $dark-bg;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    #questions {
+      background-color: $dark-bg !important;
+      color: $off-white;
+      &::-webkit-scrollbar { width: 8px; }
+      &::-webkit-scrollbar-track { background: $dark-card; }
+      &::-webkit-scrollbar-thumb { background-color: $purple-neon; border-radius: 4px; }
+    }
+
+    .loading-container {
+      display: flex; justify-content: center; align-items: center; height: 100%; color: $purple-neon;
+    }
+  }
+
+  // --- RODAPÉ (INPUT E BOTÃO) ---
+  // 1. O Input (pode ser input ou textarea)
+  #question_user_question {
+    background-color: $dark-bg !important;
+    border-color: $gray !important;
+    color: $white !important;
+    box-shadow: none !important;
+
+    &:focus {
+      border-color: $purple-neon !important;
+    }
+
+    &::placeholder {
+      color: rgba($white, 0.5);
+    }
+  }
+
+  // 2. O Botão de Enviar
+  #new-question-button {
+    background-color: $dark-bg !important;
+    border-color: $gray !important;
+    color: $gray-light !important; // Cinza para sobrescrever o azul do bootstrap
+    border-left: none !important; // Remove borda dupla entre input e botão
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: darken($dark-bg, 3%) !important;
+      border-color: $purple-neon !important;
+      color: $purple-neon !important; // Roxo Neon no hover
+      box-shadow: 0 0 10px rgba($purple-neon, 0.4);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    // Garante que o ícone dentro dele também mude
+    i { color: inherit; }
+  }
+
+  // --- BOTÃO FLUTUANTE ---
+  .chat-fab {
+    width: 65px; height: 65px;
+    border-radius: 50%;
+    background: $purple-neon;
+    border: none; color: $white;
+    box-shadow: 0 4px 15px rgba(137, 87, 229, 0.5);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; align-items: center; justify-content: center;
+
+    i { font-size: 1.8rem; transition: transform 0.3s; }
+
+    &:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(137, 87, 229, 0.8);
+      background-color: lighten($purple-neon, 5%);
+    }
+    &:active { transform: scale(0.95); }
+  }
+}
+
+@media (max-width: 576px) {
+  .chat-widget-container {
+    right: 15px; bottom: 20px;
+    .chat-window { width: calc(100vw - 30px); height: 60vh; margin-bottom: 10px; }
+  }
+}

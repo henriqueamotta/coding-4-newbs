@@ -12,7 +12,10 @@
     <%# --- Adicionando o CSS do Tema Atom One Dark --- %>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <%# --- Google Fonts: Inter (UI) & Fira Code (Code) --- %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
   </head>
 
   <%# --- Conectando o Stimulus Controller no Body --- %>
@@ -29,7 +32,7 @@
 
         <%# --- Widget do Chatbot --- %>
         <%# Só exibe o widget se o usuário NÃO estiver na página dedicada do chatbot %>
-      <% unless controller_name == "questions" && action_name == "index" %>
+      <% unless controller_name == "questions" %>
         <%= render "shared/chat_widget" %>
       <% end %>
 

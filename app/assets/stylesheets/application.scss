@@ -1,13 +1,48 @@
-// Graphical variables
-@import "config/fonts";
-@import "config/colors";
-@import "config/bootstrap_variables";
+// Identidade Nova (Dark Modern)
+$purple-neon: #8957e5;
+$dark-bg:     #0d1117;
+$dark-card:   #161b22;
+$off-white:   #c9d1d9;
+$green-code:  #238636;
+$blue-link:   #58a6ff;
 
-// External libraries
+// MAPA DE COMPATIBILIDADE
+$blue-dark:          $dark-bg;
+$hot-pink:           $purple-neon;
+$lilac:              $purple-neon;
+$blue-highlight:     $purple-neon;
+$blue-highlight-two: $purple-neon;
+$light-blue-highlight: #1f6feb;
+$sky-blue:           $blue-link;
+$light-blue:         #1f6feb;
+$gainsboro:          #30363d;
+$light-gray:         $off-white;
+$gray-light:         #8b949e;
+$gray:               #8b949e;
+$white:              #ffffff;
+$blue:               $blue-link;
+$yellow:             #e3b341;
+$orange:             #f0883e;
+
+// Variáveis do Bootstrap
+$primary:     $purple-neon;
+$secondary:   $gray;
+$success:     $green-code;
+$info:        $blue-link;
+$body-bg:     $dark-bg;
+$body-color:  $off-white;
+$card-bg:     $dark-card;
+
+// CONFIGURAÇÃO DE POPOVERS (Correção do Bootstrap)
+$popover-bg:            $dark-card;
+$popover-body-color:    $white;
+$popover-header-bg:     $dark-bg;
+$popover-border-color:  $purple-neon;
+
+// IMPORTS
+@import "config/fonts";
 @import "bootstrap";
 @import "font-awesome";
-
-// Your CSS partials
 @import "components/index";
 @import "pages/index";
 @import "components/footer";
@@ -18,8 +53,8 @@
 @import "terms/index";
 @import "terms/show";
 @import "forum/index";
-// @import "forum/index";
 @import "forum/show";
 @import "questions/index";
 @import "search/index";
 @import "forum/new";
+@import "components/chat_widget";

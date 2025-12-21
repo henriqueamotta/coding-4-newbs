@@ -1,13 +1,9 @@
-// Paleta de cores
-$navbar-bg: $blue-dark; // Fundo da navbar
-$link-color: $blue-dark; // Cor do texto dos links
-$link-active-shadow: $green; // Sombra para link ativo
-$navbar-shadow: $orange; // Sombra da navbar
-
-// Navbar
+// Navbar Container
 .navbar {
-  background-color: $navbar-bg;
-  padding: 25px 25px;
+  background-color: $dark-card;       // Fundo escuro (Card)
+  border-bottom: 1px solid $gainsboro; // Linha sutil de separação
+  padding: 15px 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); // Sombra suave abaixo da navbar
 
   .navbar-nav {
     list-style: none;
@@ -24,53 +20,63 @@ $navbar-shadow: $orange; // Sombra da navbar
       justify-content: center;
       align-items: center;
 
-
       .nav-link {
         width: 170px;
-        height: 30px;
+        height: 40px; // Um pouco mais alto para conforto
         text-decoration: none;
-        color: $link-color;
-        background-color: $light-blue;
-        padding: 5px 12px;
-        border-radius: 10px;
+
+        // Estado Normal (Desativado/Outra página)
+        color: $gray;                 // Texto cinza discreto
+        background-color: transparent; // Fundo transparente (Ghost button)
+        border: 1px solid transparent;
+
+        border-radius: 20px;
         text-align: center;
         display: flex;
         justify-content: center;
         align-items: center;
+        font-weight: 600;
         transition: all 0.3s ease;
 
+        // Hover (Ao passar o mouse)
         &:hover {
+          color: $white;
+          text-shadow: 0 0 8px rgba(255, 255, 255, 0.5); // Texto brilha
           transform: translateY(-2px);
+          background-color: rgba(137, 87, 229, 0.1); // Fundo roxo bem fraquinho
         }
 
         &.disabled {
-          color: $link-color;
-          opacity: 0.6;
+          color: #444;
+          cursor: not-allowed;
+          &:hover { transform: none; box-shadow: none; }
         }
       }
 
-      // Link ativo (página atual)
+      // Link Ativo (Página Atual)
       &.active .nav-link {
-        box-shadow: 0px 4px 4px $link-active-shadow;
+        color: $purple-neon;            // Texto Roxo
+        border: 1px solid $purple-neon; // Borda Roxa
+        background-color: rgba(137, 87, 229, 0.1); // Fundo levemente roxo
+        box-shadow: 0 0 15px rgba(137, 87, 229, 0.3); // Glow Neon
       }
     }
 
+    // Avatar do Usuário (Talvez no futuro)
     .nav-item .avatar {
-      color: $green;
+      color: $off-white;
       background: none;
       font-size: 1.5rem;
       padding: 0;
       margin-left: 10px;
       border: none;
-      display: inline-block;
-      vertical-align: left;
-      align-items: flex-end;
-      justify-content: center;
       cursor: pointer;
+      transition: all 0.2s ease;
 
       &:hover {
+        color: $purple-neon;
         transform: scale(1.1);
-        transition: all 0.2s ease;
+        text-shadow: 0 0 10px $purple-neon;
       }
     }
   }

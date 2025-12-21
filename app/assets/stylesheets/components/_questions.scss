@@ -1,55 +1,201 @@
-.chatbot {
-  background: white;
-  margin-top: 9px;
-  height: calc(100vh - 75px);
+// --- LAYOUT DA PÁGINA DEDICADA (/questions) ---
+.latinha-page-wrapper {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 100px);
+  padding: 20px;
+  background-color: $dark-bg;
 
-  h1 {
-    border-bottom: 1px solid $gray-200;
-    margin-bottom: 0;
-    padding: 1rem;
-  }
+  .latinha-page-header {
+    text-align: center;
+    margin-bottom: 25px;
 
-  #questions {
-    height: 100%;
-    overflow: scroll;
-    padding: 1rem;
-  }
+    h1 {
+      font-family: $headers-font;
+      color: $white;
+      font-size: 2rem;
 
-  .question {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .user-question, .ai-answer {
-    border-radius: 1rem;
-    margin-bottom: 1rem;
-    padding: 0.5rem;
-    max-width: 70%;
-    width: fit-content;
-    word-wrap: break-word;
-  }
-
-  .user-question {
-    align-self: flex-start;
-    background: $blue;
-    color: lightgrey;
-  }
-
-  .ai-answer {
-    align-self: flex-end;
-    background: $gray-200;
-  }
-
-  #new_question {
-    border-top: 1px solid $gray-200;
-    padding: 1rem;
-
-    .form-group {
-      margin-bottom: 0;
+      .text-neon {
+        color: $purple-neon;
+      }
     }
   }
+
+  // O Container Principal
+  .latinha-chat-container {
+    width: 100%;
+    max-width: 900px;
+    height: 75vh; // Altura fixa do chat
+    background-color: $dark-card;
+    border: 1px solid rgba($purple-neon, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+
+    turbo-frame #latinha_chat {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+
+    // 1. ÁREA DE MENSAGENS
+    #questions {
+      flex: 1; // Força ocupar TODO o espaço disponível
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto; // Barra de rolagem só aqui
+      padding: 25px;
+      background-color: $dark-card !important;
+
+      // Scrollbar
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: $dark-card;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $purple-neon;
+        border-radius: 4px;
+        border: 2px solid $dark-card;
+      }
+    }
+
+    // 2. RODAPÉ (Fica fixo no fundo)
+    .chat-footer {
+  background-color: $dark-card;
+  border-top: 1px solid rgba($gray, 0.2);
+
+  // Padding para criar o "respiro" nas laterais
+  padding: 20px;
+  flex-shrink: 0;
+
+  form {
+    width: 100%;
+    margin: 0 !important;
+
+    // A CÁPSULA QUE ENVOLVE INPUT + BOTÃO
+    .input-group {
+      margin-bottom: 0 !important;
+      display: flex;
+      align-items: stretch;
+
+      // A Borda Externa do conjunto
+      border: 1px solid $gray;
+      border-radius: 15px;
+      overflow: hidden; // Garante que o input/botão não vazem as bordas redondas
+      background-color: $dark-bg; // Fundo da cápsula
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+
+      // Efeito Neon na cápsula inteira quando clica dentro
+      &:focus-within {
+        border-color: $purple-neon;
+        box-shadow: 0 0 15px rgba($purple-neon, 0.3);
+      }
+    }
+  }
+
+  // --- ESTILIZAÇÃO DO INPUT E BOTÃO ---
+  // Input (Dentro da cápsula)
+  #question_user_question {
+    background-color: transparent !important; // Transparente para usar a cor da cápsula
+    border: none !important; // SEM BORDA (quem tem borda é o pai)
+    border-radius: 0 !important; // SEM RADIUS
+    color: $white !important;
+    box-shadow: none !important;
+
+    height: 180px !important;
+    min-height: 180px !important;
+
+    padding: 20px;
+    resize: none;
+    margin: 0 !important;
+    display: block;
+    line-height: 1.5;
+    flex-grow: 1; // Ocupa todo o espaço que sobrar
+
+    &::placeholder { color: rgba($white, 0.5); }
+
+    // Remove outline padrão ao focar
+    &:focus { outline: none !important; }
+  }
+
+  // Botão de Enviar (Dentro da cápsula)
+  #new-question-button {
+    background-color: transparent !important;
+    border: none !important; // SEM BORDA
+    border-radius: 0 !important;
+    border-left: 1px solid rgba($gray, 0.2) !important; // Apenas uma linha sutil separando
+    color: $gray-light !important;
+
+    height: 180px !important;
+    margin: 0 !important;
+    padding: 0 30px;
+    width: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba($purple-neon, 0.1) !important; // Brilho suave no fundo
+      color: $purple-neon !important;
+
+      i { transform: scale(1.1); transition: transform 0.2s; }
+    }
+
+    &:active { transform: scale(0.98); }
+
+    i { font-size: 1.5rem; color: inherit; }
+  }
+}
+  }
+}
+
+// --- BOLHAS ---
+.user-bubble {
+  background-color: lighten($dark-bg, 5%);
+  color: $off-white;
+  padding: 15px 20px;
+  border-radius: 15px 15px 0 15px;
+  border: 1px solid $gray;
+  max-width: 80%;
+  min-width: 150px;
+
+  .bubble-header {
+    font-size: 0.8rem;
+    color: $purple-neon;
+  }
+}
+
+.bot-bubble {
+  background-color: darken($dark-card, 3%);
+  color: $white;
+  padding: 20px;
+  border-radius: 15px 15px 15px 0;
+  border: 1px solid $purple-neon;
+  max-width: 90%;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(137, 87, 229, 0.1);
+
+  .text-neon {
+    color: $purple-neon;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba($white, 0.3);
+  text-align: center;
 }
