@@ -1,26 +1,31 @@
 <div id="<%= dom_id(question) %>"
-     class="question mb-3"
+     class="question-wrapper mb-4"
      data-controller="syntax-highlight">
 
   <%= turbo_stream_from dom_id(question) %>
 
-  <%# Pergunta do Usuário %>
-  <div class="d-flex justify-content-end mb-1">
-    <div class="bg-primary text-white p-3 rounded-3" style="max-width: 80%;">
-      <strong>Você:</strong><br>
-      <%= question.user_question %>
+  <%# --- PERGUNTA DO USUÁRIO --- %>
+  <div class="d-flex justify-content-end mb-2">
+    <div class="user-bubble shadow-sm">
+      <div class="bubble-header text-end mb-1">
+        <small class="opacity-75">Você</small>
+        <i class="fas fa-user-circle ms-2"></i>
+      </div>
+      <div class="bubble-content">
+        <%= question.user_question %>
+      </div>
     </div>
   </div>
 
-  <%# Resposta da IA %>
+  <%# --- RESPOSTA DO LATINHA --- %>
   <div class="d-flex justify-content-start">
-    <div class="bg-dark text-light p-3 rounded-3 border border-secondary" style="max-width: 90%;">
-      <div class="mb-2">
-        <i class="fas fa-robot text-info"></i> <strong>Latinha:</strong>
+    <div class="bot-bubble shadow-sm">
+      <div class="bubble-header mb-2">
+        <i class="fas fa-robot text-neon me-2"></i>
+        <strong class="text-neon">Latinha</strong>
       </div>
 
-      <%# MARKDOWN %>
-      <%# Mudança de <p> para <div> para aceitar blocos de código %>
+      <%# Conteúdo Markdown %>
       <div class="markdown-body">
         <%= render_markdown(question.ai_answer || "Digitando...") %>
       </div>

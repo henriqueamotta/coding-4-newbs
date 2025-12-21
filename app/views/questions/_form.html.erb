@@ -6,18 +6,19 @@
 
   <div class="input-group">
     <%= f.input :user_question,
-        label: false,
-        wrapper: false,
-        placeholder: "Digite sua dúvida...",
-        input_html: {
-          class: "form-control border-secondary bg-dark text-white",
-          style: "border-right: 0;",
-          autocomplete: "off",
-          data: {
-            chat_ai_target: "input",  # Alvo para o JS limpar/focar
-            action: "keydown->chat-ai#submitOnEnter" # Envia com Enter
-          }
-        } %>
+      label: false,
+      wrapper: false,
+      placeholder: "Digite sua dúvida...",
+      input_html: {
+        class: "form-control border-secondary bg-dark text-white",
+        style: "border-right: 0;",
+        autocomplete: "off",
+        data: {
+          chat_ai_target: "input",  # Alvo para o JS limpar/focar
+          action: "keydown->chat-ai#submitOnEnter" # Envia com Enter
+        }
+      }
+    %>
 
     <%# Botão de Enviar %>
     <button type="submit" id="new-question-button" class="btn btn-outline-secondary border-start-0 text-primary">
