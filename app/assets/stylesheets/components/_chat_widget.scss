@@ -17,7 +17,7 @@
     border: 1px solid $purple-neon;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),
-                0 0 20px rgba(137, 87, 229, 0.2);
+      0 0 20px rgba(137, 87, 229, 0.2);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -47,7 +47,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      i { color: $purple-neon; }
+
+      i {
+        color: $purple-neon;
+      }
     }
 
     .btn-minimize {
@@ -55,7 +58,10 @@
       border: none;
       color: $gray;
       transition: color 0.2s;
-      &:hover { color: $white; }
+
+      &:hover {
+        color: $white;
+      }
     }
   }
 
@@ -71,18 +77,32 @@
     #questions {
       background-color: $dark-bg !important;
       color: $off-white;
-      &::-webkit-scrollbar { width: 8px; }
-      &::-webkit-scrollbar-track { background: $dark-card; }
-      &::-webkit-scrollbar-thumb { background-color: $purple-neon; border-radius: 4px; }
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: $dark-card;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $purple-neon;
+        border-radius: 4px;
+      }
     }
 
     .loading-container {
-      display: flex; justify-content: center; align-items: center; height: 100%; color: $purple-neon;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      color: $purple-neon;
     }
   }
 
   // --- RODAPÉ (INPUT E BOTÃO) ---
-  // 1. O Input (pode ser input ou textarea)
+  // Input (pode ser 'input' ou 'textarea')
   #question_user_question {
     background-color: $dark-bg !important;
     border-color: $gray !important;
@@ -98,7 +118,7 @@
     }
   }
 
-  // 2. O Botão de Enviar
+  // Botão de Enviar
   #new-question-button {
     background-color: $dark-bg !important;
     border-color: $gray !important;
@@ -118,34 +138,52 @@
     }
 
     // Garante que o ícone dentro dele também mude
-    i { color: inherit; }
+    i {
+      color: inherit;
+    }
   }
 
   // --- BOTÃO FLUTUANTE ---
   .chat-fab {
-    width: 65px; height: 65px;
+    width: 65px;
+    height: 65px;
     border-radius: 50%;
     background: $purple-neon;
-    border: none; color: $white;
+    border: none;
+    color: $white;
     box-shadow: 0 4px 15px rgba(137, 87, 229, 0.5);
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    i { font-size: 1.8rem; transition: transform 0.3s; }
+    i {
+      font-size: 1.8rem;
+      transition: transform 0.3s;
+    }
 
     &:hover {
       transform: scale(1.1);
       box-shadow: 0 0 25px rgba(137, 87, 229, 0.8);
       background-color: lighten($purple-neon, 5%);
     }
-    &:active { transform: scale(0.95); }
+
+    &:active {
+      transform: scale(0.95);
+    }
   }
 }
 
 @media (max-width: 576px) {
   .chat-widget-container {
-    right: 15px; bottom: 20px;
-    .chat-window { width: calc(100vw - 30px); height: 60vh; margin-bottom: 10px; }
+    right: 15px;
+    bottom: 20px;
+
+    .chat-window {
+      width: calc(100vw - 30px);
+      height: 60vh;
+      margin-bottom: 10px;
+    }
   }
 }
